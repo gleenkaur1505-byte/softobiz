@@ -1,8 +1,13 @@
 import axios from "axios";
 
-// Empty base uses Vite's same-origin proxy (/api -> http://localhost:5000) in dev/preview,
-// or set VITE_API_URL in .env for separate production hosting.
-export const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+const LIVE_API_URL = "https://softobiz.onrender.com";
+
+// Use VITE_API_URL when set, fall back to the live backend in production builds,
+// or use Vite's same-origin proxy (/api -> http://localhost:5000) in dev when unset.
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? LIVE_API_URL : "")
+).replace(/\/+$/, "");
 
 const api = axios.create({
   baseURL: `${API_BASE_URL}/api`
