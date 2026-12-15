@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d12"/>
+      <stop offset="100%" stop-color="#171122"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#AA00FF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#AA00FF" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <polygon points="400,120 530,200 530,340 400,420 270,340 270,200" fill="rgba(170,0,255,0.1)" stroke="#BE7BFF" stroke-width="2"/><circle cx="400" cy="270" r="40" fill="none" stroke="#00FEA8" stroke-width="2.5"/>
+  <text x="48" y="548" fill="rgba(255,255,255,0.38)" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="3">01 · ENTERPRISE AI</text>
+</svg>
