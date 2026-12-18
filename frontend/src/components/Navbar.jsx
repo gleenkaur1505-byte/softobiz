@@ -1,16 +1,113 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { navigateToLink } from "../utils/navigation";
+import { useSiteData } from "../context/SiteContext";
+
+const SERVICE_PATHS = [
+  "/all-services",
+  "/services",
+  "/enterprise-ai-services",
+  "/ai-strategy-and-consulting",
+  "/agentic-ai",
+  "/scaled-genai-and-ai-platforms",
+  "/generative-ai-solutions",
+  "/ai-managed-services",
+  "/ai-upskilling-and-training",
+  "/computer-vision",
+  "/ai-transformation",
+  "/data-and-analytics",
+  "/data-and-cloud-transformation",
+  "/data-and-analytics-services",
+  "/infrastructure-and-platforms",
+  "/bi-and-visualization",
+  "/service-cloud",
+  "/application-modernisation",
+  "/cloud-optimization",
+  "/it-strategy-and-enterprise-architecture",
+  "/devsecops",
+  "/digital-transformation",
+  "/service-gcc",
+  "/global-capability-centres",
+  "/dedicated-delivery-pod",
+  "/multi-team-capability-centre",
+  "/full-offshore-function",
+  "/how-we-deliver"
+];
+
+const INDUSTRY_PATHS = [
+  "/industries",
+  "/qsr",
+  "/retail-and-e-commerce",
+  "/healthcare",
+  "/automotive",
+  "/technology-and-saas",
+  "/media-and-marketing",
+  "/banking-and-financial-services"
+];
+
+const SOLUTION_PATHS = [
+  "/ai-greenlight",
+  "/greenlight-engineer",
+  "/greenlight-enterprise",
+  "/greenlight-operations",
+  "/solutions-catalog",
+  "/ai-readiness-assessment",
+  "/genai-prototype-in-30-days",
+  "/set-up-a-gcc-in-90-days",
+  "/rpa-pilot-in-6-weeks"
+];
+
+const COMPANY_PATHS = ["/about-us", "/partners", "/careers"];
+
+const isNavItemActive = (item, pathname) => {
+  const cleanPath = pathname.replace(/\/+$/, "") || "/";
+  const link = (item.link || "").replace(/\/+$/, "") || "/";
+  if (link !== "/" && cleanPath === link) return true;
+
+  const label = (item.label || "").toLowerCase();
+  if (label === "services" && SERVICE_PATHS.includes(cleanPath)) return true;
+  if (label === "industries" && INDUSTRY_PATHS.includes(cleanPath)) return true;
+  if (label === "solutions" && SOLUTION_PATHS.includes(cleanPath)) return true;
+  if (label === "stories" && cleanPath.startsWith("/stories")) return true;
+  if (label === "insights" && cleanPath.startsWith("/insights")) return true;
+  if (label === "company" && COMPANY_PATHS.includes(cleanPath)) return true;
+  return false;
+};
 
 const Navbar = ({ header }) => {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const { categoryTree } = useSiteData() || {};
 
-  const navItems = header?.navItems || [];
+  // Use dynamic 3-level Category Tree from MongoDB when available, otherwise fallback to header.navItems
+  const navItems =
+    categoryTree && categoryTree.length > 0
+      ? categoryTree.map((parent) => ({
+          label: parent.name,
+          link: `/category/${parent.slug}`,
+          hasDropdown: (parent.children || []).length > 0,
+          columns: (parent.children || []).map((sub) => ({
+            heading: sub.name,
+            subtitle: sub.description || "",
+            title: sub.name,
+            titleLink: `/category/${sub.slug}`,
+            items:
+              sub.children && sub.children.length > 0
+                ? sub.children.map((subSub) => ({
+                    label: subSub.name,
+                    link: `/category/${subSub.slug}`,
+                    subtitle: subSub.description || "",
+                    description: subSub.description || ""
+                  }))
+                : [{ label: `Explore ${sub.name}`, link: `/category/${sub.slug}`, subtitle: sub.description || "", description: sub.description || "" }]
+          }))
+        }))
+      : header?.navItems || [];
 
   const handleLinkClick = (url) => {
     navigateToLink(url, navigate, () => {
@@ -19,9 +116,20 @@ const Navbar = ({ header }) => {
     });
   };
 
+  const activeNav = openDropdown !== null ? navItems[openDropdown] : null;
+  const activeColCount = activeNav?.columns?.length || 1;
+  const gridColsClass =
+    activeColCount >= 4
+      ? "grid-cols-2 lg:grid-cols-4"
+      : activeColCount === 3
+      ? "grid-cols-2 lg:grid-cols-3"
+      : activeColCount === 2
+      ? "grid-cols-2"
+      : "grid-cols-1";
+
   return (
     <header
-      className="relative z-[60] border-b border-white/[0.08] bg-[#080808]"
+      className="sticky top-0 z-[60] border-b border-white/[0.08] bg-[#080808]"
       onMouseLeave={() => setOpenDropdown(null)}
     >
       <div className="max-w-[1320px] mx-auto flex h-[70px] min-[1181px]:h-[80px] items-center justify-between gap-x-[34px] px-6 min-[1181px]:px-12">
@@ -31,10 +139,11 @@ const Navbar = ({ header }) => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden min-[1181px]:flex ml-auto items-center gap-1">
+        <nav aria-label="Primary" className="hidden min-[1181px]:flex ml-auto items-center gap-1">
           {navItems.map((item, idx) => {
             const hasDrop = item.hasDropdown && item.columns?.length > 0;
             const isOpen = openDropdown === idx;
+            const isActive = isNavItemActive(item, pathname);
 
             return (
               <div
@@ -44,13 +153,9 @@ const Navbar = ({ header }) => {
               >
                 <button
                   type="button"
-                  onClick={() =>
-                    hasDrop
-                      ? setOpenDropdown(isOpen ? null : idx)
-                      : handleLinkClick(item.link)
-                  }
+                  onClick={() => handleLinkClick(item.link)}
                   className={`inline-flex items-center gap-1.5 px-[14px] py-[10px] text-[14.5px] font-medium border-b-2 transition-colors ${
-                    isOpen
+                    isOpen || isActive
                       ? "text-white border-[#00FEA8]"
                       : "text-white/[0.72] border-transparent hover:text-white hover:border-[#00FEA8]"
                   }`}
@@ -94,25 +199,49 @@ const Navbar = ({ header }) => {
 
       {/* Desktop Full-Width Dropdown Panel */}
       {openDropdown !== null &&
-        navItems[openDropdown]?.hasDropdown &&
-        navItems[openDropdown]?.columns?.length > 0 && (
+        activeNav?.hasDropdown &&
+        activeNav?.columns?.length > 0 && (
           <div className="hidden min-[1181px]:block absolute left-0 right-0 top-full z-50 border-b border-white/10 bg-[#0A0A0E] shadow-2xl">
             <div className="max-w-[1320px] mx-auto px-10 py-8">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-                {navItems[openDropdown].columns.map((col, cIdx) => (
+              <div className={`grid ${gridColsClass} gap-8`}>
+                {activeNav.columns.map((col, cIdx) => (
                   <div key={cIdx}>
-                    <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#BE7BFF] mb-3">
-                      {col.heading}
-                    </p>
+                    <div className="mb-3 pb-2 border-b border-white/[0.08]">
+                      {col.link ? (
+                        <button
+                          type="button"
+                          onClick={() => handleLinkClick(col.link)}
+                          className="text-left text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#BE7BFF] hover:text-[#00FEA8] transition-colors"
+                        >
+                          {col.heading}
+                        </button>
+                      ) : (
+                        <p className="text-[11.5px] font-extrabold uppercase tracking-[0.14em] text-[#BE7BFF]">
+                          {col.heading}
+                        </p>
+                      )}
+                      {col.subtitle && (
+                        <p className="text-[12px] text-white/50 mt-1">
+                          {col.subtitle}
+                        </p>
+                      )}
+                    </div>
                     <ul className="space-y-2.5">
                       {(col.items || []).map((sub, sIdx) => (
                         <li key={sIdx}>
                           <button
                             type="button"
                             onClick={() => handleLinkClick(sub.link)}
-                            className="text-left text-[14px] text-white/80 hover:text-[#00FEA8] transition-colors"
+                            className="group text-left block w-full"
                           >
-                            {sub.label}
+                            <span className="block text-[14px] font-medium text-white/85 group-hover:text-[#00FEA8] transition-colors">
+                              {sub.label}
+                            </span>
+                            {sub.subtitle && (
+                              <span className="block text-[12px] text-white/45 group-hover:text-white/65 transition-colors">
+                                {sub.subtitle}
+                              </span>
+                            )}
                           </button>
                         </li>
                       ))}
@@ -121,9 +250,9 @@ const Navbar = ({ header }) => {
                 ))}
               </div>
 
-              {navItems[openDropdown].bottomLinks?.length > 0 && (
+              {activeNav.bottomLinks?.length > 0 && (
                 <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center gap-6">
-                  {navItems[openDropdown].bottomLinks.map((bLink, bIdx) => (
+                  {activeNav.bottomLinks.map((bLink, bIdx) => (
                     <button
                       key={bIdx}
                       type="button"
@@ -142,7 +271,7 @@ const Navbar = ({ header }) => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="min-[1181px]:hidden border-t border-white/10 bg-[#0A0A0E] px-6 py-5 max-h-[80vh] overflow-y-auto">
+        <div className="min-[1181px]:hidden border-t border-white/10 bg-[#0A0A0E] px-6 py-5 max-h-[82vh] overflow-y-auto">
           <div className="space-y-2">
             {navItems.map((item, idx) => {
               const hasDrop = item.hasDropdown && item.columns?.length > 0;
@@ -173,6 +302,16 @@ const Navbar = ({ header }) => {
 
                   {hasDrop && isExpanded && (
                     <div className="pl-3 pb-3 space-y-4">
+                      {item.link && (
+                        <button
+                          type="button"
+                          onClick={() => handleLinkClick(item.link)}
+                          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#00FEA8]"
+                        >
+                          <span>All {item.label}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
                       {item.columns.map((col, cIdx) => (
                         <div key={cIdx}>
                           <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#BE7BFF] mb-1.5">

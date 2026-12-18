@@ -33,6 +33,7 @@ import TestimonialsManager from "./managers/TestimonialsManager";
 import ServicesManager from "./managers/ServicesManager";
 import IndustriesManager from "./managers/IndustriesManager";
 import WhySoftobizManager from "./managers/WhySoftobizManager";
+import CategoryCmsSection from "./CategoryCmsSection";
 import FaqManager from "./managers/FaqManager";
 import {
   ContactCtaManager,
@@ -43,6 +44,7 @@ import EnquiriesManager from "./managers/EnquiriesManager";
 const SIDEBAR_ITEMS = [
   { id: "hero", label: "A. Hero Section", icon: Sparkles },
   { id: "header", label: "B. Header & Nav", icon: Layout },
+  { id: "categories", label: "Navbar Categories", icon: Layout },
   { id: "logos", label: "C. Client Logos", icon: Image },
   { id: "greenlight", label: "D. Greenlight", icon: Star },
   { id: "outcomes", label: "E. Client Outcomes", icon: Award },
@@ -161,6 +163,19 @@ const AdminDashboardPage = () => {
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab("categories")}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded transition-colors ${
+              activeTab === "categories"
+                ? "bg-[#00FEA8] text-black"
+                : "border border-[#00FEA8]/60 text-[#00FEA8] hover:bg-[#00FEA8]/10"
+            }`}
+          >
+            <Layout className="w-3.5 h-3.5" />
+            <span>CMS Admin</span>
+          </button>
+
           <Link
             to="/"
             target="_blank"
@@ -244,6 +259,12 @@ const AdminDashboardPage = () => {
               onSave={handleSaveHomepageSection}
               saving={saving}
               onError={showError}
+            />
+          )}
+
+          {activeTab === "categories" && (
+            <CategoryCmsSection
+              onNotify={(msg, isErr) => (isErr ? showError(msg) : showSuccess(msg))}
             />
           )}
 

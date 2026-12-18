@@ -38,6 +38,10 @@ const FooterSection = ({ footer }) => {
   };
 
   const handleLegalClick = (item) => {
+    if (item.url && item.url.startsWith("/")) {
+      navigateToLink(item.url, navigate);
+      return;
+    }
     if (!item.url || item.url === "#footer" || item.url === "#") {
       setActivePolicy({
         title: item.label,

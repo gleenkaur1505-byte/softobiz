@@ -62,3 +62,14 @@ export const deleteItem = async (endpoint, id) => {
   const res = await api.delete(`${endpoint}/${id}`);
   return res.data;
 };
+
+// Dynamic 3-level Category CMS helpers
+export const fetchCategoryTree = async (activeOnly = true) => {
+  const res = await api.get(`/categories/tree${activeOnly ? "?activeOnly=true" : ""}`);
+  return res.data.data || [];
+};
+
+export const fetchCategoryBySlug = async (slug) => {
+  const res = await api.get(`/categories/slug/${slug}`);
+  return res.data.data;
+};

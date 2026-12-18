@@ -7,6 +7,9 @@ const Testimonial = require("../models/Testimonial");
 const Service = require("../models/Service");
 const Industry = require("../models/Industry");
 const Faq = require("../models/Faq");
+const Blog = require("../models/Blog");
+const Job = require("../models/Job");
+const Category = require("../models/Category");
 
 const defaultHomepageData = {
   key: "main",
@@ -18,121 +21,165 @@ const defaultHomepageData = {
     navItems: [
       {
         label: "Services",
-        link: "#services",
+        link: "/all-services",
         hasDropdown: true,
         columns: [
           {
             heading: "AI",
+            subtitle: "Strategy, build and operations.",
+            link: "/enterprise-ai-services",
             items: [
-              { label: "Enterprise AI", link: "#services" },
-              { label: "Agentic AI", link: "#services" },
-              { label: "Scaled GenAI & AI Platforms", link: "#services" }
+              { label: "AI Strategy & Consulting", subtitle: "Priorities and roadmap", link: "/ai-strategy-and-consulting" },
+              { label: "Agentic AI", subtitle: "Agents with human oversight", link: "/agentic-ai" },
+              { label: "Scaled GenAI & AI Platforms", subtitle: "Reusable AI foundations", link: "/scaled-genai-and-ai-platforms" },
+              { label: "Applied AI Solutions", subtitle: "AI for business workflows", link: "/generative-ai-solutions" },
+              { label: "AI Managed Services", subtitle: "Production support and monitoring", link: "/ai-managed-services" },
+              { label: "AI Upskilling & Training", subtitle: "Practical skills for your teams", link: "/ai-upskilling-and-training" }
             ]
           },
           {
             heading: "Data and Analytics",
+            subtitle: "Trusted data. Better decisions.",
+            link: "/data-and-analytics",
             items: [
-              { label: "Modern Data Platforms", link: "#services" },
-              { label: "Business Intelligence", link: "#services" },
-              { label: "Data Governance", link: "#services" }
+              { label: "Data & Cloud Transformation", subtitle: "Modernise your data estate", link: "/data-and-cloud-transformation" },
+              { label: "Data & Analytics Services", subtitle: "Analytics for better decisions", link: "/data-and-analytics-services" },
+              { label: "Infrastructure & Platforms", subtitle: "Governed data platforms", link: "/infrastructure-and-platforms" },
+              { label: "BI & Visualization", subtitle: "Clear reporting and dashboards", link: "/bi-and-visualization" }
             ]
           },
           {
             heading: "Cloud",
+            subtitle: "Modern platforms, built to run.",
+            link: "/service-cloud",
             items: [
-              { label: "Cloud & Platform Engineering", link: "#services" },
-              { label: "Platform Modernisation", link: "#services" },
-              { label: "FinOps & Reliability", link: "#services" }
+              { label: "Application Modernisation", subtitle: "Upgrade legacy applications", link: "/application-modernisation" },
+              { label: "Cloud Optimisation", subtitle: "Control cloud costs", link: "/cloud-optimization" },
+              { label: "IT Strategy & Enterprise Architecture", subtitle: "Architecture and roadmap", link: "/it-strategy-and-enterprise-architecture" },
+              { label: "DevSecOps", subtitle: "Secure software delivery", link: "/devsecops" }
             ]
           },
           {
             heading: "GCC",
+            subtitle: "Dedicated teams. Your roadmap.",
+            link: "/service-gcc",
             items: [
-              { label: "Global Capability Centres", link: "#services" },
-              { label: "Dedicated Engineering Teams", link: "#services" },
-              { label: "Set Up a GCC in 90 Days", link: "/contact-us" }
+              { label: "Explore GCC", subtitle: "Compare our engagement options", link: "/service-gcc" },
+              { label: "Dedicated delivery pod", subtitle: "One dedicated squad", link: "/dedicated-delivery-pod" },
+              { label: "Multi-team capability centre", subtitle: "Multiple squads, shared foundations", link: "/multi-team-capability-centre" },
+              { label: "Full offshore function", subtitle: "Your managed engineering function", link: "/full-offshore-function" }
             ]
           }
         ],
         bottomLinks: [
-          { label: "Explore all services", link: "#services" },
-          { label: "How we deliver", link: "#why-softobiz" },
-          { label: "Client stories", link: "#case-studies" }
+          { label: "Explore all services", link: "/all-services" },
+          { label: "How we deliver", link: "/how-we-deliver" },
+          { label: "Client stories", link: "/stories" },
+          { label: "Our partners", link: "/partners" }
         ]
       },
       {
         label: "Industries",
-        link: "#industries",
+        link: "/industries",
         hasDropdown: true,
         columns: [
           {
             heading: "Core Industries",
+            subtitle: "Domain-grounded software delivery.",
+            link: "/industries",
             items: [
-              { label: "Quick-service restaurants", link: "#industries" },
-              { label: "Retail & E-Commerce", link: "#industries" },
-              { label: "Healthcare", link: "#industries" },
-              { label: "Automotive", link: "#industries" }
+              { label: "Quick-service restaurants", subtitle: "Drive-through and restaurant data", link: "/qsr" },
+              { label: "Retail & E-Commerce", subtitle: "Search, forecasting, marketplaces", link: "/retail-and-e-commerce" },
+              { label: "Healthcare", subtitle: "Care platforms and document AI", link: "/healthcare" },
+              { label: "Automotive", subtitle: "Valuations, auctions, fleet visibility", link: "/automotive" }
             ]
           },
           {
             heading: "Enterprise Verticals",
+            subtitle: "Built for governed scale.",
+            link: "/industries",
             items: [
-              { label: "Technology & SaaS", link: "#industries" },
-              { label: "Media & Marketing", link: "#industries" },
-              { label: "Banking & Financial Services", link: "#industries" }
+              { label: "Technology & SaaS", subtitle: "Product engineering and AI features", link: "/technology-and-saas" },
+              { label: "Media & Marketing", subtitle: "Content platforms and audience analytics", link: "/media-and-marketing" },
+              { label: "Banking & Financial Services", subtitle: "Fraud, governed AI and core modernisation", link: "/banking-and-financial-services" }
             ]
           }
         ],
         bottomLinks: [
-          { label: "Explore all industries", link: "#industries" },
-          { label: "Client stories", link: "#case-studies" }
+          { label: "Explore all industries", link: "/industries" },
+          { label: "Client stories", link: "/stories" }
         ]
       },
       {
         label: "Solutions",
-        link: "#why-ai-first",
+        link: "/ai-greenlight",
         hasDropdown: true,
         columns: [
           {
             heading: "Greenlight",
+            subtitle: "AI velocity, human sign-off.",
+            link: "/ai-greenlight",
             items: [
-              { label: "Applied Engineering", link: "#why-ai-first" },
-              { label: "Intelligent Enterprise", link: "#why-ai-first" },
-              { label: "Agentic Operations", link: "#why-ai-first" }
+              { label: "Applied Engineering", subtitle: "AI across the software lifecycle", link: "/greenlight-engineer" },
+              { label: "Intelligent Enterprise", subtitle: "Governed AI across the business", link: "/greenlight-enterprise" },
+              { label: "Agentic Operations", subtitle: "Run the back office with agents", link: "/greenlight-operations" }
+            ]
+          },
+          {
+            heading: "Solutions Catalog",
+            subtitle: "Filter by capability, industry, and partner.",
+            link: "/solutions-catalog",
+            items: [
+              { label: "Browse all solutions", subtitle: "Filter the full catalogue", link: "/solutions-catalog" }
             ]
           },
           {
             heading: "Packaged Offers",
+            subtitle: "Scoped, time-boxed engagements.",
+            link: "/solutions-catalog",
             items: [
-              { label: "AI Readiness Assessment", link: "/contact-us" },
-              { label: "GenAI Prototype in 30 Days", link: "/contact-us" },
-              { label: "Set Up a GCC in 90 Days", link: "/contact-us" }
+              { label: "AI Readiness Assessment", subtitle: "Assess priorities, data and readiness", link: "/ai-readiness-assessment" },
+              { label: "GenAI Prototype in 30 Days", subtitle: "Test a priority use case", link: "/genai-prototype-in-30-days" },
+              { label: "Set Up a GCC in 90 Days", subtitle: "Plan and establish a dedicated team", link: "/set-up-a-gcc-in-90-days" }
+            ]
+          },
+          {
+            heading: "Partners",
+            subtitle: "Cloud, data and automation expertise.",
+            link: "/partners",
+            items: [
+              { label: "Microsoft · AWS · Google Cloud", subtitle: "Cloud engineering expertise", link: "/partners" },
+              { label: "Databricks · Salesforce · UiPath", subtitle: "Data, CRM, and automation platforms", link: "/partners" }
             ]
           }
         ],
         bottomLinks: [
-          { label: "The Greenlight model", link: "#why-ai-first" },
-          { label: "Client stories", link: "#case-studies" }
+          { label: "Explore all solutions", link: "/solutions-catalog" },
+          { label: "The Greenlight model", link: "/ai-greenlight" },
+          { label: "Client stories", link: "/stories" }
         ]
       },
-      { label: "Stories", link: "#case-studies", hasDropdown: false, columns: [], bottomLinks: [] },
-      { label: "Insights", link: "#faq", hasDropdown: false, columns: [], bottomLinks: [] },
+      { label: "Stories", link: "/stories", hasDropdown: false, columns: [], bottomLinks: [] },
+      { label: "Insights", link: "/insights", hasDropdown: false, columns: [], bottomLinks: [] },
       {
         label: "Company",
-        link: "#why-softobiz",
+        link: "/about-us",
         hasDropdown: true,
         columns: [
           {
             heading: "Softobiz",
+            subtitle: "Engineering that works. Partnership that lasts.",
+            link: "/about-us",
             items: [
-              { label: "Why Softobiz", link: "#why-softobiz" },
-              { label: "Client Outcomes", link: "#case-studies" },
-              { label: "Contact Us", link: "/contact-us" }
+              { label: "About Us", subtitle: "AI and digital engineering in production", link: "/about-us" },
+              { label: "Partners", subtitle: "Cloud, data, and automation platforms", link: "/partners" },
+              { label: "Careers", subtitle: "Craft with ownership, at scale", link: "/careers" }
             ]
           }
         ],
         bottomLinks: [
-          { label: "Talk to an Expert", link: "/contact-us" }
+          { label: "About Softobiz", link: "/about-us" },
+          { label: "Careers", link: "/careers" }
         ]
       }
     ]
@@ -165,7 +212,7 @@ const defaultHomepageData = {
         description:
           "AI-led software delivery, independently checked and approved by your engineers.",
         buttonText: "Learn more",
-        link: "/contact-us",
+        link: "/greenlight-engineer",
         image: "/uploads/seed/greenlight-1.svg"
       },
       {
@@ -174,7 +221,7 @@ const defaultHomepageData = {
         description:
           "Bring governed AI into your existing systems, teams and workflows.",
         buttonText: "Learn more",
-        link: "/contact-us",
+        link: "/greenlight-enterprise",
         image: "/uploads/seed/greenlight-2.svg"
       },
       {
@@ -183,7 +230,7 @@ const defaultHomepageData = {
         description:
           "Connect business workflows with AI agents, keeping people in control.",
         buttonText: "Learn more",
-        link: "/contact-us",
+        link: "/greenlight-operations",
         image: "/uploads/seed/greenlight-3.svg"
       }
     ],
@@ -193,7 +240,7 @@ const defaultHomepageData = {
       description:
         "Ten questions across five dimensions to identify gaps in your setup. No form or email required.",
       linkText: "Take the readiness scorecard",
-      linkUrl: "/contact-us"
+      linkUrl: "/insights/agentic-ai-readiness-scorecard"
     }
   },
   clientOutcomesSection: {
@@ -202,7 +249,7 @@ const defaultHomepageData = {
     description:
       "From auction platforms to healthcare and digital operations, see what our engineering delivers.",
     buttonText: "View all case studies",
-    buttonLink: "#case-studies"
+    buttonLink: "/stories"
   },
   testimonialsSection: {
     heading: "In their words."
@@ -223,7 +270,7 @@ const defaultHomepageData = {
     hubText:
       "Explore media and financial services, plus delivered work in property, public sector and logistics.",
     hubLinkText: "All industries",
-    hubLinkUrl: "/contact-us"
+    hubLinkUrl: "/industries"
   },
   whySoftobiz: {
     eyebrow: "WHY SOFTOBIZ",
@@ -237,7 +284,7 @@ const defaultHomepageData = {
         description:
           "Work directly with the people shaping and building your platform. Resolve technical decisions together.",
         linkText: "Our delivery approach",
-        linkUrl: "/contact-us"
+        linkUrl: "/how-we-deliver"
       },
       {
         number: "02",
@@ -245,7 +292,7 @@ const defaultHomepageData = {
         description:
           "We bring reusable foundations for ingestion, entitlements, observability and governance, then build around your requirements.",
         linkText: "Explore Applied Engineering",
-        linkUrl: "#why-ai-first"
+        linkUrl: "/greenlight-engineer"
       },
       {
         number: "03",
@@ -253,7 +300,7 @@ const defaultHomepageData = {
         description:
           "Dedicated teams retain the context behind your systems. You keep the roadmap, the priorities and the IP.",
         linkText: "Our capability centre model",
-        linkUrl: "#services"
+        linkUrl: "/service-gcc"
       }
     ]
   },
@@ -286,45 +333,45 @@ const defaultHomepageData = {
       {
         heading: "SERVICES",
         links: [
-          { label: "Artificial Intelligence", url: "#services" },
-          { label: "Data & Analytics", url: "#services" },
-          { label: "Cloud & Platform Engineering", url: "#services" },
-          { label: "Global Capability Centres & Talent", url: "#services" },
-          { label: "AI Transformation", url: "#services" },
-          { label: "Digital Transformation", url: "#services" },
-          { label: "GCC Setup & Services", url: "#services" }
+          { label: "Artificial Intelligence", url: "/enterprise-ai-services" },
+          { label: "Data & Analytics", url: "/data-and-analytics" },
+          { label: "Cloud & Platform Engineering", url: "/service-cloud" },
+          { label: "Global Capability Centres & Talent", url: "/service-gcc" },
+          { label: "AI Transformation", url: "/ai-transformation" },
+          { label: "Digital Transformation", url: "/digital-transformation" },
+          { label: "GCC Setup & Services", url: "/global-capability-centres" }
         ]
       },
       {
         heading: "ARTIFICIAL INTELLIGENCE",
         links: [
-          { label: "AI Strategy & Consulting", url: "#services" },
-          { label: "Agentic AI", url: "#services" },
-          { label: "Scaled GenAI & AI Platforms", url: "#services" },
-          { label: "Applied AI Solutions", url: "#services" },
-          { label: "AI Managed Services", url: "#services" },
-          { label: "Computer Vision", url: "#services" }
+          { label: "AI Strategy & Consulting", url: "/ai-strategy-and-consulting" },
+          { label: "Agentic AI", url: "/agentic-ai" },
+          { label: "Scaled GenAI & AI Platforms", url: "/scaled-genai-and-ai-platforms" },
+          { label: "Applied AI Solutions", url: "/generative-ai-solutions" },
+          { label: "AI Managed Services", url: "/ai-managed-services" },
+          { label: "Computer Vision", url: "/computer-vision" }
         ]
       },
       {
         heading: "SOLUTIONS",
         links: [
-          { label: "Greenlight", url: "#why-ai-first" },
-          { label: "Applied Engineering", url: "#why-ai-first" },
-          { label: "Intelligent Enterprise", url: "#why-ai-first" },
-          { label: "Agentic Operations", url: "#why-ai-first" },
-          { label: "Solutions Catalog", url: "#why-ai-first" },
-          { label: "RPA Pilot in 6 Weeks", url: "/contact-us" }
+          { label: "Greenlight", url: "/ai-greenlight" },
+          { label: "Applied Engineering", url: "/greenlight-engineer" },
+          { label: "Intelligent Enterprise", url: "/greenlight-enterprise" },
+          { label: "Agentic Operations", url: "/greenlight-operations" },
+          { label: "Solutions Catalog", url: "/solutions-catalog" },
+          { label: "RPA Pilot in 6 Weeks", url: "/rpa-pilot-in-6-weeks" }
         ]
       },
       {
         heading: "COMPANY",
         links: [
-          { label: "About Us", url: "#why-softobiz" },
-          { label: "Partners", url: "#case-studies" },
-          { label: "Careers", url: "/contact-us" },
-          { label: "Stories", url: "#case-studies" },
-          { label: "Insights", url: "#faq" },
+          { label: "About Us", url: "/about-us" },
+          { label: "Partners", url: "/partners" },
+          { label: "Careers", url: "/careers" },
+          { label: "Stories", url: "/stories" },
+          { label: "Insights", url: "/insights" },
           { label: "Contact Us", url: "/contact-us" }
         ]
       }
@@ -357,11 +404,11 @@ const defaultHomepageData = {
       }
     ],
     legalLinks: [
-      { label: "Privacy Policy", url: "#footer" },
-      { label: "Terms of Use", url: "#footer" },
-      { label: "Cookie Preferences", url: "#footer" },
-      { label: "Refund Policy", url: "#footer" },
-      { label: "Modern Slavery Policy", url: "#footer" }
+      { label: "Privacy Policy", url: "/privacy-policy" },
+      { label: "Terms of Use", url: "/terms-of-use" },
+      { label: "Cookie Preferences", url: "/cookie-preferences" },
+      { label: "Refund Policy", url: "/refund-policy" },
+      { label: "Modern Slavery Policy", url: "/modern-slavery-policy" }
     ],
     copyrightText:
       "© 2026 Softobiz Technologies. Australia · United States · Middle East · India."
@@ -413,7 +460,7 @@ const defaultCaseStudies = [
     shortDescription:
       "We modernised the auction platform and automated workflows. The Softobiz case study reports 300% more conversions, 30% higher operational efficiency and 40% faster auction turnaround, with stability through peak demand.",
     image: "/uploads/seed/case-1.svg",
-    link: "/contact-us",
+    link: "/stories/pickles-auctions-growth-and-engagement",
     isFeatured: true,
     isPublished: true,
     displayOrder: 1
@@ -429,7 +476,7 @@ const defaultCaseStudies = [
     shortDescription:
       "We built HealthOS and migrated patient and treatment records in two coordinated phases, with no reported patient-facing downtime.",
     image: "/uploads/seed/case-2.svg",
-    link: "/contact-us",
+    link: "/stories/eden-health-telehealth-migration",
     isFeatured: true,
     isPublished: true,
     displayOrder: 2
@@ -445,7 +492,7 @@ const defaultCaseStudies = [
     shortDescription:
       "AI ordering, loyalty, data and quality engineering, delivered together as an extension of the client's team.",
     image: "/uploads/seed/case-3.svg",
-    link: "/contact-us",
+    link: "/stories/hungry-jacks-scaling-digital-operations",
     isFeatured: true,
     isPublished: true,
     displayOrder: 3
@@ -505,7 +552,7 @@ const defaultServices = [
       "We turn AI use cases into governed systems your teams can use in production.",
     icon: "Cpu",
     image: "/uploads/seed/service-1.svg",
-    link: "/contact-us",
+    link: "/enterprise-ai-services",
     category: "AI",
     isFeatured: true,
     isActive: true,
@@ -521,7 +568,7 @@ const defaultServices = [
       "We connect trusted data, business intelligence and analytics for better decisions.",
     icon: "BarChart3",
     image: "/uploads/seed/service-2.svg",
-    link: "/contact-us",
+    link: "/data-and-analytics",
     category: "Data",
     isFeatured: true,
     isActive: true,
@@ -537,7 +584,7 @@ const defaultServices = [
       "We modernise your platforms and manage reliability, delivery and cloud cost.",
     icon: "Cloud",
     image: "/uploads/seed/service-3.svg",
-    link: "/contact-us",
+    link: "/service-cloud",
     category: "Cloud",
     isFeatured: true,
     isActive: true,
@@ -553,7 +600,7 @@ const defaultServices = [
       "We build and run your dedicated team. You keep the roadmap, priorities and IP.",
     icon: "Globe2",
     image: "/uploads/seed/service-4.svg",
-    link: "/contact-us",
+    link: "/service-gcc",
     category: "GCC",
     isFeatured: true,
     isActive: true,
@@ -569,7 +616,7 @@ const defaultIndustries = [
     shortDescription: "Keep ordering and service moving at peak.",
     description: "Keep ordering and service moving at peak.",
     image: "/uploads/seed/industry-1.svg",
-    link: "/contact-us",
+    link: "/qsr",
     isActive: true,
     displayOrder: 1
   },
@@ -580,7 +627,7 @@ const defaultIndustries = [
     shortDescription: "Connect search, stock and the customer experience.",
     description: "Connect search, stock and the customer experience.",
     image: "/uploads/seed/industry-2.svg",
-    link: "/contact-us",
+    link: "/retail-and-e-commerce",
     isActive: true,
     displayOrder: 2
   },
@@ -591,7 +638,7 @@ const defaultIndustries = [
     shortDescription: "Modernise systems around continuity of care.",
     description: "Modernise systems around continuity of care.",
     image: "/uploads/seed/industry-3.svg",
-    link: "/contact-us",
+    link: "/healthcare",
     isActive: true,
     displayOrder: 3
   },
@@ -602,7 +649,7 @@ const defaultIndustries = [
     shortDescription: "Turn timely data into pricing and marketplace decisions.",
     description: "Turn timely data into pricing and marketplace decisions.",
     image: "/uploads/seed/industry-4.svg",
-    link: "/contact-us",
+    link: "/automotive",
     isActive: true,
     displayOrder: 4
   },
@@ -613,7 +660,7 @@ const defaultIndustries = [
     shortDescription: "Scale the platform behind your next stage of growth.",
     description: "Scale the platform behind your next stage of growth.",
     image: "/uploads/seed/industry-5.svg",
-    link: "/contact-us",
+    link: "/technology-and-saas",
     isActive: true,
     displayOrder: 5
   }
@@ -657,6 +704,74 @@ const defaultFaqs = [
   }
 ];
 
+const defaultBlogs = [
+  {
+    title: "Buy vs. Build for Enterprise AI: A Practical Decision Framework",
+    slug: "buy-vs-build-ai",
+    author: "Softobiz AI Architecture Group",
+    category: "AI Transformation",
+    shortDescription:
+      "When off-the-shelf SaaS AI works, when it breaks down at integration boundaries, and how to decide where custom agentic systems pay back.",
+    content:
+      "Score each AI initiative across competitive differentiation, data permission complexity, system-of-record write-backs, accuracy SLA, and 24-month TCO.",
+    isFeatured: true,
+    isPublished: true,
+    displayOrder: 1
+  },
+  {
+    title: "How to Keep AI-Generated Code Safe to Ship in Enterprise Repos",
+    slug: "ai-dlc-governance-in-production",
+    author: "Greenlight Engineering Team",
+    category: "Applied Engineering",
+    shortDescription:
+      "Why raw AI coding speed creates review bottlenecks—and how independent verification and human sign-off gates protect main.",
+    content:
+      "Require human approval at specification, technical blueprint, and production release—backed by automated twin checks in between.",
+    isFeatured: true,
+    isPublished: true,
+    displayOrder: 2
+  }
+];
+
+const defaultJobs = [
+  {
+    title: "Senior Full-Stack Engineer (MERN / TypeScript)",
+    slug: "senior-full-stack-engineer-mern",
+    department: "Product & Platform Engineering",
+    location: "Hyderabad / Mohali (Hybrid)",
+    jobType: "Full-time",
+    experience: "4–7 years",
+    description:
+      "Build scalable cloud-native web applications, REST/GraphQL APIs, and modern React interfaces for global enterprise clients.",
+    requirements: ["React", "Node.js", "MongoDB", "AWS or Azure"],
+    isActive: true
+  },
+  {
+    title: "Enterprise AI / Agentic Systems Architect",
+    slug: "enterprise-ai-agentic-architect",
+    department: "Artificial Intelligence",
+    location: "Hyderabad / Remote India",
+    jobType: "Full-time",
+    experience: "6+ years",
+    description:
+      "Design governed GenAI platforms, retrieval pipelines, and multi-step agentic workflows integrated with enterprise systems of record.",
+    requirements: ["Python", "LLMs & RAG", "Evaluation Suites", "Cloud Security"],
+    isActive: true
+  },
+  {
+    title: "Senior Data & Databricks Engineer",
+    slug: "senior-data-databricks-engineer",
+    department: "Data & Analytics",
+    location: "Kochi / Hyderabad (Hybrid)",
+    jobType: "Full-time",
+    experience: "4–8 years",
+    description:
+      "Architect modern lakehouse pipelines, Unity Catalog governance, and real-time analytics platforms.",
+    requirements: ["Databricks", "Spark / SQL", "Azure or AWS", "dbt"],
+    isActive: true
+  }
+];
+
 // Ensures the database has initial Softobiz content and a default admin if missing
 const ensureSeeded = async () => {
   const existingAdmin = await User.findOne({ email: "admin@softobiz.com" });
@@ -674,6 +789,18 @@ const ensureSeeded = async () => {
   const existingHomepage = await HomepageContent.findOne({ key: "main" });
   if (!existingHomepage) {
     await HomepageContent.create(defaultHomepageData);
+  } else if (existingHomepage.header?.navItems?.[0]?.link === "#services") {
+    // Upgrade legacy single-page navigation links to the multi-page Softobiz architecture
+    existingHomepage.header.navItems = defaultHomepageData.header.navItems;
+    existingHomepage.footer.columns = defaultHomepageData.footer.columns;
+    existingHomepage.footer.legalLinks = defaultHomepageData.footer.legalLinks;
+    existingHomepage.greenlight.cards = defaultHomepageData.greenlight.cards;
+    existingHomepage.greenlight.scorecard = defaultHomepageData.greenlight.scorecard;
+    existingHomepage.clientOutcomesSection = defaultHomepageData.clientOutcomesSection;
+    existingHomepage.industriesSection = defaultHomepageData.industriesSection;
+    existingHomepage.whySoftobiz.blocks = defaultHomepageData.whySoftobiz.blocks;
+    await existingHomepage.save();
+    console.log("Upgraded homepage navigation and CTA links to multi-page routes");
   }
 
   if ((await ClientLogo.countDocuments()) === 0) {
@@ -682,6 +809,14 @@ const ensureSeeded = async () => {
 
   if ((await CaseStudy.countDocuments()) === 0) {
     await CaseStudy.insertMany(defaultCaseStudies);
+  } else {
+    // Ensure default case study links point to their dedicated /stories/:slug pages
+    for (const cs of defaultCaseStudies) {
+      await CaseStudy.updateOne(
+        { slug: cs.slug, link: "/contact-us" },
+        { $set: { link: cs.link } }
+      );
+    }
   }
 
   if ((await Testimonial.countDocuments()) === 0) {
@@ -690,14 +825,116 @@ const ensureSeeded = async () => {
 
   if ((await Service.countDocuments()) === 0) {
     await Service.insertMany(defaultServices);
+  } else {
+    for (const srv of defaultServices) {
+      await Service.updateOne(
+        { slug: srv.slug, link: "/contact-us" },
+        { $set: { link: srv.link } }
+      );
+    }
   }
 
   if ((await Industry.countDocuments()) === 0) {
     await Industry.insertMany(defaultIndustries);
+  } else {
+    for (const ind of defaultIndustries) {
+      await Industry.updateOne(
+        { slug: ind.slug, link: "/contact-us" },
+        { $set: { link: ind.link } }
+      );
+    }
   }
 
   if ((await Faq.countDocuments()) === 0) {
     await Faq.insertMany(defaultFaqs);
+  }
+
+  if ((await Blog.countDocuments()) === 0) {
+    await Blog.insertMany(defaultBlogs);
+  }
+
+  if ((await Job.countDocuments()) === 0) {
+    await Job.insertMany(defaultJobs);
+  }
+
+  if ((await Category.countDocuments()) === 0) {
+    const toSlug = (text = "") =>
+      text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+    const navItems = defaultHomepageData.header?.navItems || [];
+    const usedSlugs = new Set();
+    const uniqueSlug = (base) => {
+      let s = toSlug(base) || "category";
+      let i = 1;
+      while (usedSlugs.has(s)) {
+        s = `${toSlug(base)}-${i++}`;
+      }
+      usedSlugs.add(s);
+      return s;
+    };
+
+    for (let pIdx = 0; pIdx < navItems.length; pIdx++) {
+      const nav = navItems[pIdx];
+      const parentName = (nav.label || "").trim();
+      if (!parentName) continue;
+      const parentSlug = uniqueSlug(
+        (nav.link || "").replace(/^\/+/, "") || parentName
+      );
+      const parentDoc = await Category.create({
+        name: parentName,
+        slug: parentSlug,
+        pageTitle: parentName,
+        description: `Explore ${parentName} at Softobiz.`,
+        level: "parent",
+        parentId: null,
+        order: pIdx,
+        isActive: true
+      });
+
+      const columns = nav.hasDropdown ? nav.columns || [] : [];
+      for (let cIdx = 0; cIdx < columns.length; cIdx++) {
+        const col = columns[cIdx];
+        const subName = (col.heading || col.title || "").trim() || `${parentName} Group ${cIdx + 1}`;
+        const subSlug = uniqueSlug(
+          (col.titleLink || "").replace(/^\/+/, "") || `${parentSlug}-${subName}`
+        );
+        const subDoc = await Category.create({
+          name: subName,
+          slug: subSlug,
+          pageTitle: subName,
+          description: col.subtitle || `Explore ${subName} under ${parentName}.`,
+          level: "subcategory",
+          parentId: parentDoc._id,
+          order: cIdx,
+          isActive: true
+        });
+
+        const items = col.items || [];
+        for (let iIdx = 0; iIdx < items.length; iIdx++) {
+          const item = items[iIdx];
+          const itemName = (item.label || "").trim();
+          if (!itemName) continue;
+          const subSubSlug = uniqueSlug(
+            (item.link || "").replace(/^\/+/, "") || `${subSlug}-${itemName}`
+          );
+          await Category.create({
+            name: itemName,
+            slug: subSubSlug,
+            pageTitle: itemName,
+            description: item.subtitle || `${itemName} — ${subName} at Softobiz.`,
+            level: "sub-subcategory",
+            parentId: subDoc._id,
+            order: iIdx,
+            isActive: true
+          });
+        }
+      }
+    }
   }
 };
 

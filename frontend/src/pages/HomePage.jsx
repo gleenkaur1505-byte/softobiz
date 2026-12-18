@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { fetchFullHomepageData } from "../services/cmsService";
-import Navbar from "../components/Navbar";
 import HeroSection from "../sections/HeroSection";
 import ClientLogosSection from "../sections/ClientLogosSection";
 import GreenlightSection from "../sections/GreenlightSection";
@@ -12,7 +11,6 @@ import IndustriesSection from "../sections/IndustriesSection";
 import WhySoftobizSection from "../sections/WhySoftobizSection";
 import FaqSection from "../sections/FaqSection";
 import ContactCtaSection from "../sections/ContactCtaSection";
-import FooterSection from "../sections/FooterSection";
 
 const HomePage = () => {
   const [data, setData] = useState(null);
@@ -88,12 +86,8 @@ const HomePage = () => {
   } = data;
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white">
-      {/* 1. Header and Navigation */}
-      <Navbar header={homepage.header} />
-
-      <main>
-        {/* 2. Hero Section */}
+    <>
+      {/* 2. Hero Section */}
         <HeroSection hero={homepage.hero} />
 
         {/* 3. Trusted By / Client Logos */}
@@ -137,11 +131,7 @@ const HomePage = () => {
 
         {/* 11. Contact CTA */}
         <ContactCtaSection contactCta={homepage.contactCta} />
-      </main>
-
-      {/* 12. Footer */}
-      <FooterSection footer={homepage.footer} />
-    </div>
+    </>
   );
 };
 

@@ -22,9 +22,12 @@ const homepageContentSchema = new mongoose.Schema(
           columns: [
             {
               heading: { type: String, default: "" },
+              subtitle: { type: String, default: "" },
+              link: { type: String, default: "" },
               items: [
                 {
                   label: { type: String, default: "" },
+                  subtitle: { type: String, default: "" },
                   link: { type: String, default: "/" }
                 }
               ]

@@ -12,7 +12,7 @@ const emptyCase = {
   metricLabel: "",
   shortDescription: "",
   image: "",
-  link: "/contact-us",
+  link: "/stories",
   displayOrder: 0,
   isPublished: true
 };

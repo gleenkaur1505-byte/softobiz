@@ -37,10 +37,10 @@ const HeaderManager = ({ header, setHeader, onSave, saving, onError }) => {
     updateField("navItems", updated);
   };
 
-  const updateColumnHeading = (navIdx, colIdx, val) => {
+  const updateColumnField = (navIdx, colIdx, field, val) => {
     const updated = [...(header.navItems || [])];
     const cols = [...updated[navIdx].columns];
-    cols[colIdx] = { ...cols[colIdx], heading: val };
+    cols[colIdx] = { ...cols[colIdx], [field]: val };
     updated[navIdx] = { ...updated[navIdx], columns: cols };
     updateField("navItems", updated);
   };
@@ -281,10 +281,19 @@ const HeaderManager = ({ header, setHeader, onSave, saving, onError }) => {
                           type="text"
                           value={col.heading || ""}
                           onChange={(e) =>
-                            updateColumnHeading(idx, cIdx, e.target.value)
+                            updateColumnField(idx, cIdx, "heading", e.target.value)
                           }
                           placeholder="Column Heading"
                           className="flex-1 bg-[#14141C] border border-white/15 px-2.5 py-1.5 text-xs font-bold text-[#BE7BFF] rounded"
+                        />
+                        <input
+                          type="text"
+                          value={col.link || ""}
+                          onChange={(e) =>
+                            updateColumnField(idx, cIdx, "link", e.target.value)
+                          }
+                          placeholder="Column URL"
+                          className="w-36 bg-[#14141C] border border-white/15 px-2.5 py-1.5 text-xs text-white/75 rounded"
                         />
                         <button
                           type="button"
@@ -294,6 +303,15 @@ const HeaderManager = ({ header, setHeader, onSave, saving, onError }) => {
                           Remove
                         </button>
                       </div>
+                      <input
+                        type="text"
+                        value={col.subtitle || ""}
+                        onChange={(e) =>
+                          updateColumnField(idx, cIdx, "subtitle", e.target.value)
+                        }
+                        placeholder="Column Subtitle (optional)"
+                        className="w-full bg-[#080808] border border-white/10 px-2.5 py-1 text-[11px] text-white/65 rounded"
+                      />
 
                       {(col.items || []).map((sub, sIdx) => (
                         <div key={sIdx} className="flex items-center gap-2">

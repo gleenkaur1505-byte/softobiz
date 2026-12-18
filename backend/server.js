@@ -64,6 +64,7 @@ const applicationRoutes = require("./routes/applicationRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const pageRoutes = require("./routes/pageRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
 
 // Connect routes
 app.use("/api/auth", authRoutes);
@@ -81,6 +82,7 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/pages", pageRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/categories", categoryRoutes);
 
 // Global error handler (including Multer upload errors)
 app.use((err, req, res, next) => {
